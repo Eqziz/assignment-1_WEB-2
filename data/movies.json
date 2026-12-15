@@ -1,0 +1,47 @@
+[
+  {
+    "id": "a1b2c3d4-1111-4000-8000-000000000001",
+    "title": "Inception",
+    "genre": "Sci-Fi",
+    "year": 2010,
+    "rating": 8.8,
+    "createdAt": "2026-12-15T10:00:00.000Z",
+    "updatedAt": "2026-12-15T10:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-2222-4000-8000-000000000002",
+    "title": "The Shawshank Redemption",
+    "genre": "Drama",
+    "year": 1994,
+    "rating": 9.3,
+    "createdAt": "2026-12-15T10:05:00.000Z",
+    "updatedAt": "2026-12-15T10:05:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-3333-4000-8000-000000000003",
+    "title": "Interstellar",
+    "genre": "Sci-Fi",
+    "year": 2014,
+    "rating": 8.7,
+    "createdAt": "2026-12-15T10:10:00.000Z",
+    "updatedAt": "2026-12-15T10:10:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-4444-4000-8000-000000000004",
+    "title": "Parasite",
+    "genre": "Thriller",
+    "year": 2019,
+    "rating": 8.5,
+    "createdAt": "2026-12-15T10:15:00.000Z",
+    "updatedAt": "2026-12-15T10:15:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-5555-4000-8000-000000000005",
+    "title": "The Dark Knight",
+    "genre": "Action",
+    "year": 2008,
+    "rating": 9.0,
+    "createdAt": "2026-12-15T10:20:00.000Z",
+    "updatedAt": "2026-12-15T10:20:00.000Z"
+  }
+]

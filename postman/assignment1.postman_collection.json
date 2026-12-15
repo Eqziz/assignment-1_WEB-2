@@ -1,0 +1,203 @@
+{
+  "info": {
+    "_postman_id": "2c8c9e44-5b11-4d58-9c01-a1b2c3d4e5f6",
+    "name": "Assignment 1 - Movies API (Variant 2)",
+    "description": "Postman Collection v2.1 for Assignment 1 (Pure Node.js HTTP REST API for Movies).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "movieId",
+      "value": "a1b2c3d4-1111-4000-8000-000000000001"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET / (API Info)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "2. GET /api/movies (List all + optional filter)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies?genre=sci-fi",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies"],
+          "query": [
+            {
+              "key": "genre",
+              "value": "sci-fi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. GET /api/movies/:id (Get one movie)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/{{movieId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "4. POST /api/movies (Create movie)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Dune: Part Two\",\n  \"genre\": \"Sci-Fi\",\n  \"year\": 2024,\n  \"rating\": 8.6\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/movies",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    },
+    {
+      "name": "5. PUT /api/movies/:id (Replace movie)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Inception (Director's Cut)\",\n  \"genre\": \"Sci-Fi\",\n  \"year\": 2010,\n  \"rating\": 9.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/{{movieId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. PATCH /api/movies/:id (Partial update)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 9.1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/{{movieId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. DELETE /api/movies/:id (Delete movie)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/{{movieId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "Error 1: Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": \"Broken JSON\", "
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/movies",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    },
+    {
+      "name": "Error 2: Validation Error (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"year\": 1800,\n  \"rating\": 15\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/movies",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    },
+    {
+      "name": "Error 3: Record Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/00000000-0000-0000-0000-000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies", "00000000-0000-0000-0000-000000000000"]
+        }
+      }
+    },
+    {
+      "name": "Error 4: Unsupported Method (405)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    }
+  ]
+}

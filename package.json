@@ -1,0 +1,20 @@
+{
+  "name": "assignment1-mukhammedov",
+  "version": "1.0.0",
+  "description": "Pure Node.js REST API for Movies (Assignment 1 - Variant 2)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "nodejs",
+    "http",
+    "rest-api",
+    "movies"
+  ],
+  "author": "Nodir Mukhammedov",
+  "license": "ISC"
+}
